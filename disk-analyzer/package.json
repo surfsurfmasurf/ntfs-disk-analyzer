@@ -1,0 +1,14 @@
+{
+  "name": "disk-analyzer",
+  "version": "1.0.0",
+  "description": "WizTree-like disk space analyzer",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "koffi": "^2.15.2"
+  }
+}

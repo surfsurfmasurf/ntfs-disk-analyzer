@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Disk Analyzer</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <!-- Toolbar -->
+  <div class="toolbar">
+    <div class="toolbar-left">
+      <select id="driveSelect" class="drive-select">
+        <option value="">Drive...</option>
+      </select>
+      <input type="text" id="pathInput" class="path-input" placeholder="Enter path to scan..." />
+      <button id="scanBtn" class="btn btn-primary">
+        <span class="icon">&#9654;</span> Scan
+      </button>
+      <button id="stopBtn" class="btn btn-danger" style="display:none;">
+        <span class="icon">&#9632;</span> Stop
+      </button>
+    </div>
+    <div class="toolbar-right">
+      <input type="text" id="searchInput" class="search-input" placeholder="Search files..." disabled />
+    </div>
+  </div>
+
+  <!-- Progress Bar -->
+  <div id="progressBar" class="progress-bar" style="display:none;">
+    <div id="progressFill" class="progress-fill"></div>
+    <span id="progressText" class="progress-text">Scanning...</span>
+  </div>
+
+  <!-- Tabs -->
+  <div class="tabs">
+    <button class="tab active" data-tab="tree">Tree View</button>
+    <button class="tab" data-tab="files">Top 1000 Files</button>
+    <button class="tab" data-tab="extensions">Extensions</button>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main-container">
+    <!-- Upper panel: tree/list -->
+    <div class="upper-panel" id="upperPanel">
+      <!-- Tree View -->
+      <div class="tab-content active" id="tab-tree">
+        <div class="table-header">
+          <div class="col col-name" data-sort="name">Name</div>
+          <div class="col col-size" data-sort="size">Size</div>
+          <div class="col col-percent">%</div>
+          <div class="col col-bar">Ratio</div>
+          <div class="col col-files" data-sort="files">Files</div>
+          <div class="col col-folders" data-sort="folders">Folders</div>
+          <div class="col col-modified" data-sort="modified">Modified</div>
+        </div>
+        <div class="table-body" id="treeBody">
+          <div class="empty-state">Select a drive or enter a path, then click Scan</div>
+        </div>
+      </div>
+
+      <!-- Files View -->
+      <div class="tab-content" id="tab-files">
+        <div class="table-header">
+          <div class="col col-name" data-sort="name">Name</div>
+          <div class="col col-path-wide" data-sort="path">Path</div>
+          <div class="col col-size" data-sort="size">Size</div>
+          <div class="col col-ext" data-sort="ext">Extension</div>
+          <div class="col col-modified" data-sort="modified">Modified</div>
+        </div>
+        <div class="table-body" id="filesBody">
+          <div class="empty-state">No scan data yet</div>
+        </div>
+      </div>
+
+      <!-- Extensions View -->
+      <div class="tab-content" id="tab-extensions">
+        <div class="table-header">
+          <div class="col col-ext-wide" data-sort="ext">Extension</div>
+          <div class="col col-count" data-sort="count">Count</div>
+          <div class="col col-size" data-sort="size">Total Size</div>
+          <div class="col col-percent">% of Total</div>
+          <div class="col col-bar">Ratio</div>
+        </div>
+        <div class="table-body" id="extBody">
+          <div class="empty-state">No scan data yet</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Resize Handle -->
+    <div class="resize-handle" id="resizeHandle">
+      <div class="resize-dots">&#8943;</div>
+    </div>
+
+    <!-- Lower panel: treemap -->
+    <div class="lower-panel" id="lowerPanel">
+      <canvas id="treemapCanvas"></canvas>
+      <div id="treemapTooltip" class="treemap-tooltip" style="display:none;"></div>
+    </div>
+  </div>
+
+  <!-- Status Bar -->
+  <div class="status-bar">
+    <span id="statusLeft">Ready</span>
+    <span id="statusRight"></span>
+  </div>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>

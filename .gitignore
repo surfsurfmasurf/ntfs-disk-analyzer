@@ -1,0 +1,8 @@
+node_modules/
+*.exe
+*.obj
+*.o
+*.log
+*.pyc
+__pycache__/
+.claude/
